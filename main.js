@@ -67,3 +67,18 @@ function generateLottoNumbers() {
     }
     return Array.from(numbers).sort((a, b) => a - b);
 }
+
+// Theme Toggle Logic
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+const body = document.body;
+
+// Check saved theme
+const savedTheme = localStorage.getItem('theme') || 'light';
+body.setAttribute('data-theme', savedTheme);
+
+themeToggleBtn.addEventListener('click', () => {
+    const currentTheme = body.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+});
